@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+
+// Clé d'accès Web3Forms : publique par conception (elle ne permet que d'envoyer vers contact@).
+const WEB3FORMS_KEY = "21858760-4a93-4d44-9acd-feebe80a2969";
 
 const ContactSection = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "", botcheck: "" });
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
 
@@ -11,12 +13,23 @@ const ContactSection = () => {
     e.preventDefault();
     setSending(true);
     try {
-      const { data, error } = await supabase.functions.invoke("send-contact-email", {
-        body: formData,
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          from_name: "Site SPS Cycling",
+          subject: formData.subject || `Message de ${formData.name}`,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          botcheck: formData.botcheck,
+        }),
       });
-      if (error) throw error;
+      const result = await res.json();
+      if (!res.ok || !result.success) throw new Error(result.message);
       toast.success("Message envoyé ! On te répond bientôt.");
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({ name: "", email: "", subject: "", message: "", botcheck: "" });
       setConsent(false);
     } catch (err) {
       console.error(err);
@@ -41,6 +54,7 @@ const ContactSection = () => {
             type="text"
             placeholder="Prénom & Nom"
             value={formData.name}
+            maxLength={100}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             className="w-full bg-input border border-border text-foreground px-5 py-4 font-barlow text-[15px] outline-none transition-colors focus:border-sps-magenta placeholder:text-foreground/30"
             required
@@ -49,6 +63,7 @@ const ContactSection = () => {
             type="email"
             placeholder="Email"
             value={formData.email}
+            maxLength={254}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             className="w-full bg-input border border-border text-foreground px-5 py-4 font-barlow text-[15px] outline-none transition-colors focus:border-sps-magenta placeholder:text-foreground/30"
             required
@@ -58,15 +73,28 @@ const ContactSection = () => {
           type="text"
           placeholder="Sujet"
           value={formData.subject}
+            maxLength={150}
           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
           className="w-full bg-input border border-border text-foreground px-5 py-4 font-barlow text-[15px] outline-none transition-colors focus:border-sps-magenta placeholder:text-foreground/30"
         />
         <textarea
           placeholder="Ton message..."
           value={formData.message}
+          maxLength={5000}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           className="w-full bg-input border border-border text-foreground px-5 py-4 font-barlow text-[15px] outline-none transition-colors focus:border-sps-magenta placeholder:text-foreground/30 h-36 resize-y"
           required
+        />
+        {/* Champ piège anti-robots, invisible pour les humains */}
+        <input
+          type="text"
+          name="botcheck"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={formData.botcheck}
+          onChange={(e) => setFormData({ ...formData, botcheck: e.target.value })}
+          className="hidden"
         />
         <label className="flex items-start gap-3 cursor-pointer mt-2">
           <input
