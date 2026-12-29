@@ -14,7 +14,7 @@ const SpsFooter = () => {
       </a>
 
       <p className="text-foreground/40 text-xs sm:text-sm">
-        © {new Date().getFullYear()} SPS – Solo Plus Solo. Montpellier.
+        © {new Date().getFullYear()} SPS – Solo Plus Solo. Lattes.
       </p>
 
       <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2.5">

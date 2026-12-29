@@ -42,7 +42,7 @@ const HeroSection = () => {
       {/* Content */}
       <div className="relative z-10 text-center px-4 sm:px-6 max-w-4xl pt-16 pb-36 md:pt-20 md:pb-28" style={{ animation: "fadeDown 1s ease-out" }}>
         <span className="section-tag" style={{ color: "#ffffff" }}>
-          Club Cycliste Associatif · Montpellier
+          Club de cyclisme FFC · Lattes
         </span>
         <img
           src={logoSpsWhite}
@@ -50,7 +50,7 @@ const HeroSection = () => {
           className="w-[220px] sm:w-[320px] md:w-[420px] lg:w-[500px] h-auto mx-auto mb-2 sm:mb-3"
         />
         <p className="font-barlow text-sm sm:text-base md:text-xl font-light text-foreground/75 max-w-xl mx-auto mb-6 sm:mb-10 leading-relaxed px-2">
-          Basé à Montpellier. On roule ensemble, on progresse ensemble.
+          Basé à Lattes. On roule ensemble, on progresse ensemble.
         </p>
         <a href="#about" className="btn-sps">
           Découvrir le club
