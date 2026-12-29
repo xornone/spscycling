@@ -23,6 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Variables locales (clés Supabase)
+# Variables locales
 .env
 .env.*

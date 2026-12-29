@@ -4,8 +4,8 @@ Site du club vélo SPS (Solo Plus Solo), en ligne sur **https://spscycling.fr** 
 Ce site n'est pas l'app membres (SPS App, autre dépôt).
 
 ## Stack
-- Vite + React + TypeScript, Tailwind, shadcn/ui, Vitest. Projet d'origine Lovable : son README est obsolète, ne pas s'y fier.
-- Pas de backend. Le formulaire de contact envoie à Web3Forms (`src/components/ContactSection.tsx`, clé d'accès publique), qui transfère à contact@spscycling.fr. Supabase et Lovable ont été retirés le 19/12/2026.
+- Vite + React + TypeScript, Tailwind, shadcn/ui, Vitest.
+- Pas de backend. Le formulaire de contact envoie à Web3Forms (`src/components/ContactSection.tsx`, clé d'accès publique), qui transfère à contact@spscycling.fr.
 
 ## Commandes
 - `npm install` puis `npm run dev` (port 8080)
